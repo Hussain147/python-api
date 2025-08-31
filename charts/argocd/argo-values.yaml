@@ -1,0 +1,20 @@
+global:
+  domain: argocd.test.com
+
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hostname: argocd.test.com
+    path: /
+    pathType: Prefix
+    tls: false
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web
+  service:
+    servicePortHttp: 80
+    servicePortHttps: 443
+
+configs:
+  params:
+    server.insecure: true
